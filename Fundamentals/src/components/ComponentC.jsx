@@ -1,10 +1,12 @@
-import React from 'react';
-function ComponentC({username})
-{
+import React, { useContext } from 'react';
+
+
+function ComponentC({username}) {
+    
     return(
         <div className='box'>
-            <h2> This is Component C</h2>
-            <h2> Welcome {username} </h2>
+            <h1>This is Component C</h1>
+            <h1>Welcome {username}</h1>
         </div>
     )
 }
