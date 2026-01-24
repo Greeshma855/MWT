@@ -1,16 +1,58 @@
-# React + Vite
+# React Router
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+React Router is a widely used library for handling **client-side routing** in React applications.  
+It enables navigation between different views or pages **without reloading the browser**, which is a core requirement for building **Single Page Applications (SPAs)**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Why React Router?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+In traditional multi-page applications:
+- Each navigation triggers a full page reload
+- The server returns a new HTML page
 
-## Expanding the ESLint configuration
+In React applications:
+- The app runs on a single HTML page
+- Only components change based on the URL
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React Router makes this possible by:
+- Monitoring the browser URL
+- Matching routes to components
+- Rendering the correct component dynamically
+
+---
+
+## Core Concepts
+
+### BrowserRouter
+
+`BrowserRouter` is a router implementation that uses the browser’s **History API** to synchronize the UI with the URL.
+
+```jsx
+## In Main.jsx
+import { BrowserRouter } from "react-router-dom";
+<BrowserRouter>
+  <App />
+</BrowserRouter>
+All routing logic must be wrapped inside BrowserRouter.
+
+
+## Navigation
+<Link to="/about">About</Link>
+<Link to="/contact">Contact</Link>
+<Link to="/doc">Documentation</Link>
+- Link is used for navigation instead of <a> tags.
+- Prevents full page reload
+- Updates the URL dynamically
+- Improves performance
+
+## Route Configuration
+<Routes>
+  <Route path="/about" element={<About />} />
+  <Route path="/contact" element={<Contact />} />
+  <Route path="/doc" element={<Doc />} />
+</Routes>
+- Routes acts as a container for all route definitions
+- Route maps a URL path to a React component
