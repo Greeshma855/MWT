@@ -1,0 +1,151 @@
+.instagram-card {
+  max-width: 500px;
+  border: 1px solid #dbdbdb;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  background-color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #000;
+}
+
+.more-options {
+  font-size: 18px;
+  cursor: pointer;
+  color: #999;
+  font-weight: bold;
+}
+
+.more-options:hover {
+  color: #000;
+}
+
+/* Image */
+.card-image {
+  width: 100%;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  max-height: 600px;
+}
+
+.card-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Actions */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.like-button,
+.comment-button,
+.share-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform 0.2s ease;
+  color: #000;
+}
+
+.like-button:hover,
+.comment-button:hover,
+.share-button:hover {
+  transform: scale(1.1);
+  color: #ed4956;
+}
+
+.like-button.liked .heart-icon {
+  color: #ed4956;
+  animation: heartBeat 0.3s ease;
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Likes Count */
+.likes-count {
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #000;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Caption */
+.card-caption {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #000;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Engagement Message */
+.engagement-message {
+  padding: 12px 16px;
+  background-color: #f9f9f9;
+  border-top: 2px solid #ffd700;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
